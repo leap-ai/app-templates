@@ -75,10 +75,10 @@ Runs strict TypeScript checking (`tsc --noEmit`), security & route tests (`node 
 
 ## Related Leap repositories
 
-- [Leap TypeScript SDK (`@leap-ai/sdk`)](https://github.com/leap-ai/leap-js)
+- [Leap TypeScript SDK (`@leap-ai/sdk`)](https://github.com/leap-ai/leap-js) · [Leap Python SDK (`leap-ai`)](https://github.com/leap-ai/leap-python)
 - [Leap CLI (`@leap-ai/cli`)](https://github.com/leap-ai/cli) · [Homebrew tap](https://github.com/leap-ai/homebrew-tap)
 - [Leap Agent Skills (Claude Code, Codex, Cursor)](https://github.com/leap-ai/skills)
 - [Wallpapers AI (Next.js wallpaper studio)](https://github.com/leap-ai/wallpapers-ai)
 - [Ambience (Manifest V3 Chrome extension)](https://github.com/leap-ai/ambience)
 - [All Leap GitHub examples](https://www.tryleap.ai/docs/examples/github?utm_source=github&utm_medium=referral&utm_campaign=app_templates&utm_content=readme_examples)
-- [Leap API documentation](https://www.tryleap.ai/docs?utm_source=github&utm_medium=referral&utm_campaign=app_templates&utm_content=readme_docs) · [Security policy](SECURITY.md) · [MIT License](LICENSE)
+- [Leap (tryleap.ai)](https://www.tryleap.ai?utm_source=github&utm_medium=referral&utm_campaign=app_templates&utm_content=readme_home) · [Leap API documentation](https://www.tryleap.ai/docs?utm_source=github&utm_medium=referral&utm_campaign=app_templates&utm_content=readme_docs) · [Security policy](SECURITY.md) · [MIT License](LICENSE)
