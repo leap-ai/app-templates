@@ -1,0 +1,39 @@
+{
+  "name": "leap-app-templates",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Production-ready Next.js 15 multi-modal AI studio template built on @leap-ai/sdk with server-side key isolation, quote-first confirmation, Upstash Redis spend caps, and async video polling.",
+  "license": "MIT",
+  "author": "Fuen, Inc.",
+  "homepage": "https://www.tryleap.ai/docs/examples/github",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leap-ai/app-templates.git"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@leap-ai/sdk": "https://github.com/leap-ai/leap-js/releases/download/v2.0.1/leap-ai-sdk-2.0.1.tgz",
+    "next": "^15.5.12",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.8.2"
+  }
+}
