@@ -23,7 +23,7 @@
     "check": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
-    "@leap-ai/sdk": "https://github.com/leap-ai/leap-js/releases/download/v2.0.1/leap-ai-sdk-2.0.1.tgz",
+    "@leap-ai/sdk": "^2.0.3",
     "next": "^15.5.12",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
