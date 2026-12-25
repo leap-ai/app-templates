@@ -61,8 +61,6 @@ npm ci
 npm run dev
 ```
 
-*(Note: on npm 12, run `npm ci --allow-remote=root` until `@leap-ai/sdk` is published to npm.)*
-
 Open `http://localhost:3000`. The studio opens in **Showcase Mode ($0)** immediately. Add `LEAP_API_KEY` from [app.tryleap.ai/go/api](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=app_templates&utm_content=readme_key) to `.env.local` to enable live quotes and generations locally.
 
 ## Checks and tests
