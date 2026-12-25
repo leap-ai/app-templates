@@ -28,6 +28,26 @@ Production-ready **Next.js 15 + React 19 + Tailwind CSS 4** multi-modal AI studi
 - **Single-attempt create + idempotent refunds:** Uses a dedicated `maxRetries: 0` SDK client for `POST /v1/generations` and refunds quota/budget at most once per run — only on definite uncharged 4xx errors (`400, 401, 402, 403, 404, 422`) or terminal `failed`/`canceled` runs, credited back to the original UTC day.
 - **Async video polling:** Long-running video jobs (`kling/kling-4.0`, `google/veo-3.1-fast`) return an HMAC-signed `pollToken` and poll `GET /api/generations/[id]` cleanly without hitting serverless function timeouts.
 - **Safe proxied downloads:** `GET /api/download` validates signed download tokens, enforces a strict media MIME allowlist (blocking HTML and SVG), follows at most 1 validated HTTPS redirect without forwarding credentials, and caps streams at 50 MiB. *(Note: standard Vercel serverless responses cap at 4.5 MB; for large 1080p video clips on Vercel, stream directly from signed storage or deploy on a host without a 4.5 MB response ceiling.)*
+- **Self-hosted reverse proxies:** Outside Vercel (`VERCEL` not set to `1`), this app reads `x-real-ip` and `x-forwarded-for` to hash each visitor. Put the server behind a trusted reverse proxy that overwrites those headers. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for shared limits across restarts.
+
+## Add individual blocks with shadcn
+
+You can copy single spend-safe modules and UI blocks into a Next.js project with the `shadcn` CLI.
+
+```sh
+# List the four registry items
+npx shadcn@latest list leap-ai/app-templates
+
+# Install spend guards (fail-closed Vercel check, BigInt math, HMAC tokens, Upstash Lua)
+npx shadcn@latest add leap-ai/app-templates/leap-spend-guards
+
+# Install the 1-hop HTTPS media downloader
+npx shadcn@latest add leap-ai/app-templates/leap-safe-download
+
+# Install the flagship model picker or quote confirmation panel
+npx shadcn@latest add leap-ai/app-templates/leap-model-picker
+npx shadcn@latest add leap-ai/app-templates/leap-quote-confirm
+```
 
 ## Run locally
 
@@ -56,6 +76,7 @@ Runs strict TypeScript checking (`tsc --noEmit`), security & route tests (`node 
 ## Related Leap repositories
 
 - [Leap TypeScript SDK (`@leap-ai/sdk`)](https://github.com/leap-ai/leap-js)
+- [Leap CLI (`@leap-ai/cli`)](https://github.com/leap-ai/cli) · [Homebrew tap](https://github.com/leap-ai/homebrew-tap)
 - [Leap Agent Skills (Claude Code, Codex, Cursor)](https://github.com/leap-ai/skills)
 - [Wallpapers AI (Next.js wallpaper studio)](https://github.com/leap-ai/wallpapers-ai)
 - [Ambience (Manifest V3 Chrome extension)](https://github.com/leap-ai/ambience)

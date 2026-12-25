@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "leap",
+  "homepage": "https://www.tryleap.ai/developers",
+  "items": [
+    {
+      "name": "leap-spend-guards",
+      "type": "registry:lib",
+      "title": "Leap Spend Guards",
+      "description": "Fail-closed Vercel spend guard, exact USD math, signed quote tokens, and atomic Redis limits for Leap API apps.",
+      "envVars": {
+        "LEAP_API_KEY": "",
+        "APP_TOKEN_SECRET": "",
+        "UPSTASH_REDIS_REST_URL": "",
+        "UPSTASH_REDIS_REST_TOKEN": "",
+        "DAILY_SPEND_CAP_USD": "5.00",
+        "PER_VISITOR_DAILY_RUNS": "3",
+        "MAX_SINGLE_RUN_USD": "2.50"
+      },
+      "files": [
+        {
+          "path": "registry/leap/lib/leap-spend-guards.ts",
+          "type": "registry:lib",
+          "target": "lib/leap-spend-guards.ts"
+        }
+      ]
+    },
+    {
+      "name": "leap-safe-download",
+      "type": "registry:lib",
+      "title": "Leap Safe Media Download",
+      "description": "Safe one-hop HTTPS media downloader with signed tokens, HTML refusal, byte limits, and sandbox CSP headers.",
+      "registryDependencies": [
+        "leap-ai/app-templates/leap-spend-guards"
+      ],
+      "files": [
+        {
+          "path": "registry/leap/lib/leap-safe-download.ts",
+          "type": "registry:lib",
+          "target": "lib/leap-safe-download.ts"
+        }
+      ]
+    },
+    {
+      "name": "leap-model-picker",
+      "type": "registry:component",
+      "title": "Leap Flagship Model Picker",
+      "description": "Accessible model selector for Nano Banana 3, FLUX 3.1 Image, Kling 4.0, Veo 3.1 Fast, and Eleven v4 with clear USD labels.",
+      "files": [
+        {
+          "path": "registry/leap/components/leap-model-picker.tsx",
+          "type": "registry:component",
+          "target": "components/leap-model-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "leap-quote-confirm",
+      "type": "registry:block",
+      "title": "Leap Quote Confirmation Bar",
+      "description": "Quote-first approval panel that shows the exact USD price, any higher temporary hold, and user approval before a Leap run starts.",
+      "files": [
+        {
+          "path": "registry/leap/components/leap-quote-confirm.tsx",
+          "type": "registry:component",
+          "target": "components/leap-quote-confirm.tsx"
+        }
+      ]
+    }
+  ]
+}

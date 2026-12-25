@@ -175,8 +175,28 @@ export function hashVisitor(ip: string, env: Record<string, string | undefined> 
   return crypto.createHmac("sha256", key).update(`visitor:${ip}`).digest("hex").slice(0, 24);
 }
 
+function canonicalizeValue(value: unknown): unknown {
+  if (value && typeof value === "object" && typeof (value as { toJSON?: unknown }).toJSON === "function") {
+    return canonicalizeValue((value as { toJSON: () => unknown }).toJSON());
+  }
+  if (Array.isArray(value)) {
+    return value.map(canonicalizeValue);
+  }
+  if (value && typeof value === "object") {
+    const out = Object.create(null) as Record<string, unknown>;
+    for (const key of Object.keys(value as Record<string, unknown>).sort()) {
+      const propVal = (value as Record<string, unknown>)[key];
+      if (propVal !== undefined) {
+        out[key] = canonicalizeValue(propVal);
+      }
+    }
+    return out;
+  }
+  return value;
+}
+
 export function hashObject(obj: unknown): string {
-  const canonical = JSON.stringify(obj, Object.keys(obj as Record<string, unknown>).sort());
+  const canonical = JSON.stringify(canonicalizeValue(obj)) ?? "undefined";
   return crypto.createHash("sha256").update(canonical).digest("hex").slice(0, 24);
 }
 
@@ -488,20 +508,39 @@ export function createUpstashLimitStore(
   };
 }
 
-export function createMemoryLimitStore(): LimitStore {
+export function createMemoryLimitStore(nowMs: () => number = () => Date.now()): LimitStore {
   const usedTokens = new Set<string>();
   const refundedKeys = new Set<string>();
   const visitorRuns = new Map<string, number>();
   const dailySpend = new Map<string, number>();
-  const quoteRates = new Map<string, number>();
+  const quoteRates = new Map<string, { bucket: number; count: number }>();
+  const MAX_QUOTE_RATE_ENTRIES = 5000;
+  let lastPrunedBucket = -1;
 
   return {
     async checkQuoteRate({ visitorHash, maxPerMinute }) {
-      const bucket = Math.floor(Date.now() / 60_000);
+      const bucket = Math.floor(nowMs() / 60_000);
+      if (bucket > lastPrunedBucket) {
+        for (const [entryKey, entry] of quoteRates) {
+          if (entry.bucket < bucket) {
+            quoteRates.delete(entryKey);
+          }
+        }
+        lastPrunedBucket = bucket;
+      }
       const key = `${bucket}:${visitorHash}`;
-      const next = (quoteRates.get(key) ?? 0) + 1;
-      quoteRates.set(key, next);
-      if (quoteRates.size > 5000) quoteRates.clear();
+      const existing = quoteRates.get(key);
+      if (existing) {
+        // Refresh insertion order so active visitors stay pinned under LRU eviction
+        quoteRates.delete(key);
+      } else if (quoteRates.size >= MAX_QUOTE_RATE_ENTRIES) {
+        const oldestKey = quoteRates.keys().next().value;
+        if (oldestKey !== undefined) {
+          quoteRates.delete(oldestKey);
+        }
+      }
+      const next = (existing?.count ?? 0) + 1;
+      quoteRates.set(key, { bucket, count: next });
       return { allowed: next <= maxPerMinute };
     },
 
