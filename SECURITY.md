@@ -6,7 +6,7 @@ Do not open a public GitHub issue for a security vulnerability.
 
 Use GitHub's **Report a vulnerability** button under the **Security** tab of this repository, or email `support@mail.tryleap.ai`.
 
-## Spend limits and key isolation
+## Spend caps and key isolation
 
 - **Server-only API key:** `LEAP_API_KEY` is read exclusively in Next.js Route Handlers and never exposed to client bundles.
 - **Fail-closed Vercel guard:** On Vercel (`VERCEL=1`), live generation refuses to run unless Upstash Redis (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) or `APP_ACCESS_TOKEN` is configured, preventing ephemeral cold-start quota resets. Half-configured Redis is rejected everywhere.

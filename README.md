@@ -1,6 +1,6 @@
 # Next.js starter for the Leap API
 
-This repository is a one-page demo of the Leap SDK ([`@leap-ai/sdk`](https://github.com/leap-ai/leap-js)) on **Next.js 15, React 19 and Tailwind CSS 4**. Use it to start your own app on the Leap API. The page makes images, video clips and speech with Leap's flagship models. Your API key stays on the server. Spend limits protect your Leap credit on a public deployment.
+This repository is a one-page demo of the Leap SDK ([`@leap-ai/sdk`](https://github.com/leap-ai/leap-js)) on **Next.js 15, React 19 and Tailwind CSS 4**. Use it to start your own app on the Leap API. The page makes images, video clips and speech with Leap's flagship models. Your API key stays on the server. Spend caps protect your Leap credit on a public deployment.
 
 <p>
   <img src="https://gpdiatw6a9ifgvnx.public.blob.vercel-storage.com/media/drop/recipes-v2/travel-clip-06.still.38f6cd7c.jpg" width="49%" alt="Swiss alpine lake generated with Leap" />
