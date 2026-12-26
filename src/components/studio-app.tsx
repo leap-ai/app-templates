@@ -356,10 +356,10 @@ export function StudioApp({
       <header className="flex flex-col gap-4 border-b border-neutral-200 pb-6 dark:border-neutral-800 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
           <p className="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-            Leap Next.js Starter · @leap-ai/sdk
+            A one-page demo of @leap-ai/sdk
           </p>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Multi-Modal AI Media Studio
+            Next.js starter for the Leap API
           </h1>
           <p className="max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
             Generate images, video clips, and natural speech with server-side key isolation, quote-first confirmation,
@@ -674,7 +674,7 @@ export function StudioApp({
             <div className="flex h-full min-h-72 flex-col items-center justify-center rounded-xl border border-dashed border-neutral-300 p-8 text-center dark:border-neutral-700">
               <p className="text-sm font-medium">Your generated image, video, or audio appears here</p>
               <p className="mt-1 max-w-md text-xs text-neutral-500 dark:text-neutral-400">
-                Select any sample below to load its prompt into the studio, or check a free quote to run live on Leap.
+                Select any sample below to load its prompt, or check a free quote to run live on Leap.
               </p>
             </div>
           )}

@@ -59,7 +59,7 @@ export interface LeapModelPickerProps {
 }
 
 /**
- * Accessible multi-modal flagship model selector for Leap API apps.
+ * Accessible flagship model selector for image, video and speech in Leap API apps.
  * Uses native radio inputs for standard keyboard navigation and semantic Tailwind tokens.
  */
 export function LeapModelPicker({

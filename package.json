@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "private": true,
-  "description": "Production-ready Next.js 15 multi-modal AI studio template built on @leap-ai/sdk with server-side key isolation, quote-first confirmation, Upstash Redis spend caps, and async video polling.",
+  "description": "Next.js starter for the Leap API. A one-page demo of @leap-ai/sdk with a server-side key, a quote before each run, Upstash Redis spend caps and async video polling.",
   "license": "MIT",
   "author": "Fuen, Inc.",
   "homepage": "https://www.tryleap.ai/docs/examples/github",

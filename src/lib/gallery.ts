@@ -2,7 +2,7 @@ export interface GallerySample {
   id: string;
   title: string;
   modality: "image" | "video";
-  /** Flagship model to preselect when the user clicks "Try prompt in studio". */
+  /** Flagship model to preselect when the user clicks "Load prompt". */
   suggestedModelId: string;
   prompt: string;
   aspectRatio: string;
