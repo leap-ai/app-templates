@@ -1,6 +1,6 @@
-# Leap Next.js App Templates (`leap-ai/app-templates`)
+# Next.js starter for the Leap API
 
-Production-ready **Next.js 15 + React 19 + Tailwind CSS 4** multi-modal AI studio starter built on [`@leap-ai/sdk`](https://github.com/leap-ai/leap-js). Generate images, video clips, and natural speech with Leap's flagship models while keeping your API key strictly on the server and protecting your Leap credit balance on public deployments.
+This repository is a one-page demo of the Leap SDK ([`@leap-ai/sdk`](https://github.com/leap-ai/leap-js)) on **Next.js 15, React 19 and Tailwind CSS 4**. Use it to start your own app on the Leap API. The page makes images, video clips and speech with Leap's flagship models. Your API key stays on the server. Spend limits protect your Leap credit on a public deployment.
 
 <p>
   <img src="https://gpdiatw6a9ifgvnx.public.blob.vercel-storage.com/media/drop/recipes-v2/travel-clip-06.still.38f6cd7c.jpg" width="49%" alt="Swiss alpine lake generated with Leap" />
@@ -61,7 +61,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The studio opens in **Showcase Mode ($0)** immediately. Add `LEAP_API_KEY` from [app.tryleap.ai/go/api](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=app_templates&utm_content=readme_key) to `.env.local` to enable live quotes and generations locally.
+Open `http://localhost:3000`. The page opens in **Showcase Mode ($0)** immediately. Add `LEAP_API_KEY` from [app.tryleap.ai/go/api](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=app_templates&utm_content=readme_key) to `.env.local` to enable live quotes and generations locally.
 
 ## Checks and tests
 
@@ -69,7 +69,7 @@ Open `http://localhost:3000`. The studio opens in **Showcase Mode ($0)** immedia
 npm run check
 ```
 
-Runs strict TypeScript checking (`tsc --noEmit`), security & route tests (`node --test`), and a full production `next build`.
+Runs strict TypeScript checking (`tsc --noEmit`), security & route tests (`node --test`), and a full `next build`.
 
 ## Related Leap repositories
 

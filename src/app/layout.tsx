@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Leap Studio Starter — Next.js Multi-Modal AI Template",
+  title: "Next.js starter for the Leap API",
   description:
-    "Production-ready Next.js starter built on @leap-ai/sdk with server-side API key isolation, quote-first confirmation, Upstash Redis spend caps, and flagship image, video, and voice models.",
+    "A one-page demo of @leap-ai/sdk. It makes images, video and speech with a server-side API key, a quote before each run and Upstash Redis spend caps.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
